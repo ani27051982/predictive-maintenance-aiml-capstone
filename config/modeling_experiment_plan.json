@@ -1,0 +1,1867 @@
+{
+    "configuration_version": "1.0.0",
+    "feature_columns": [
+        "Engine_RPM",
+        "Lub_Oil_Pressure",
+        "Fuel_Pressure",
+        "Coolant_Pressure",
+        "Lub_Oil_Temperature",
+        "Coolant_Temperature"
+    ],
+    "target_column": "Engine_Condition",
+    "random_seed": 42,
+    "cv_folds": 5,
+    "group_aware_cv_required": false,
+    "classification_threshold": 0.5,
+    "primary_metric": "f1_macro",
+    "baseline_model_ids": [
+        "dummy_classifier",
+        "logistic_regression"
+    ],
+    "candidate_model_ids": [
+        "decision_tree",
+        "bagging",
+        "random_forest",
+        "adaboost",
+        "gradient_boosting",
+        "xgboost"
+    ],
+    "model_registry": {
+        "dummy_classifier": {
+            "parameters": {
+                "strategy": "most_frequent",
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": null
+        },
+        "logistic_regression": {
+            "parameters": {
+                "C": 1.0,
+                "solver": "lbfgs",
+                "max_iter": 2000,
+                "class_weight": null,
+                "random_state": 42
+            },
+            "requires_scaling": true,
+            "base_estimator": null
+        },
+        "decision_tree": {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "class_weight": null,
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": null
+        },
+        "bagging": {
+            "parameters": {
+                "n_estimators": 10,
+                "max_samples": 1.0,
+                "max_features": 1.0,
+                "bootstrap": true,
+                "bootstrap_features": false,
+                "oob_score": false,
+                "n_jobs": 1,
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": {
+                "estimator_class": "DecisionTreeClassifier",
+                "parameters": {
+                    "random_state": 42
+                }
+            }
+        },
+        "random_forest": {
+            "parameters": {
+                "n_estimators": 100,
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "max_features": "sqrt",
+                "bootstrap": true,
+                "class_weight": null,
+                "n_jobs": 1,
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": null
+        },
+        "adaboost": {
+            "parameters": {
+                "n_estimators": 50,
+                "learning_rate": 1.0,
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": {
+                "estimator_class": "DecisionTreeClassifier",
+                "parameters": {
+                    "max_depth": 1,
+                    "random_state": 42
+                }
+            }
+        },
+        "gradient_boosting": {
+            "parameters": {
+                "n_estimators": 100,
+                "learning_rate": 0.1,
+                "max_depth": 3,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "subsample": 1.0,
+                "random_state": 42
+            },
+            "requires_scaling": false,
+            "base_estimator": null
+        },
+        "xgboost": {
+            "parameters": {
+                "objective": "binary:logistic",
+                "eval_metric": "logloss",
+                "n_estimators": 100,
+                "max_depth": 6,
+                "learning_rate": 0.1,
+                "subsample": 1.0,
+                "colsample_bytree": 1.0,
+                "min_child_weight": 1,
+                "gamma": 0.0,
+                "reg_alpha": 0.0,
+                "reg_lambda": 1.0,
+                "scale_pos_weight": 1.0,
+                "tree_method": "hist",
+                "n_jobs": 1,
+                "random_state": 42,
+                "verbosity": 0
+            },
+            "requires_scaling": false,
+            "base_estimator": null
+        }
+    },
+    "approved_trials": {
+        "decision_tree": [
+            {
+                "trial_id": "fa9457f9022d5b37a9057df5d4870df95530ca7e911ceac3f417b9092f436638",
+                "parameters": {
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": null,
+                    "model__max_depth": 12,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "496e3e1fb3cb633aee75f80bf3a9aa62fb0d0cf3d804655ca731b3e970e594e8",
+                "parameters": {
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 3,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "c92caa0c5806a1cda1f76c43bc6893f5f92d3d44deeb63394906db4783b80b5a",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": null,
+                    "model__criterion": "entropy",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "cc6b21dfdf3f0b4772e2c6053724ec66ee06c89b9149f2360e9ef36cf913ebda",
+                "parameters": {
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": null,
+                    "model__max_depth": 8,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "df60928105b8cf0df46a7c5998e84a783368886e3415859db187f46e476f16c2",
+                "parameters": {
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 20,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "8d3da28c2e0bc03d250f3b4a6f9e203a834cfe63ef8595b62d77fd56e101fb33",
+                "parameters": {
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 20,
+                    "model__max_features": "log2",
+                    "model__max_depth": 3,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "9d49c025b981fdebd27090931e276a29774e447a6d0f5d4827eac031d8826dc9",
+                "parameters": {
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 20,
+                    "model__max_features": null,
+                    "model__max_depth": 12,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "411c44ca57f5407b267ec3a8ba6e6267d1ac393995c967ed4e5ca7805ac0cc60",
+                "parameters": {
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 20,
+                    "model__max_features": null,
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "817791ef021909c1b7766db6f91359ae8b6aff475a6d54ee8fd353a88abf7176",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": null,
+                    "model__max_depth": 20,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "e4f6989b8fb375d08072972969fe0888962f33b0418b1f79c635bffc9ed5db85",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 5,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "5b838a2727aed502c627c9a8a47791398fb461e15609b115f86ac03cccd11f0b",
+                "parameters": {
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": null,
+                    "model__max_depth": 20,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "ee595d8e8471822d42b133aa786f0aa0807ac3d449ff300a6b3dde8dfb8f635f",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": null,
+                    "model__max_depth": 3,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "59aea08a8cc62efc7a92e0eecb278343433c1f7e2739caaacf2a8139a2a561bd",
+                "parameters": {
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "a95068d89fe5b60a09fab6160dca7b4e043681e7aac823deaa168c79a77d7951",
+                "parameters": {
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": null,
+                    "model__max_depth": 3,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "97ca3f04090bf568acdd3033ed1fb20e1ed2d3c0d6e9f18037c08bde275305f8",
+                "parameters": {
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": 5,
+                    "model__criterion": "entropy",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "b033b7d843a61a65745b26b887e13858961ce4bfe9f231106c717d59d2aac6fb",
+                "parameters": {
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 20,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "fe8d8dc24d1eb8ecdb8aa7ccdd4fb6be8265eb0bdd7667a49e10657860c8102e",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 5,
+                    "model__criterion": "entropy",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "30e75195837eb744b877cd7747ebe815c367496e3c03a0fa7071a2f60f92025b",
+                "parameters": {
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": null,
+                    "model__max_depth": 8,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "1c9fa01f8df6f5ad9c8c8909a0b5cc8ee455a5949a36672a3a2b90fc2756b45d",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": null,
+                    "model__max_depth": 5,
+                    "model__criterion": "entropy",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "76c6b97b1b529b6a2404ed58e796f56e5757b8d982bb4bc33be0f781635c70ca",
+                "parameters": {
+                    "model__min_samples_split": 40,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced"
+                }
+            }
+        ],
+        "bagging": [
+            {
+                "trial_id": "8af74af2701c13b175dc454507aa9922ffc697f64ac73f00743d20ee28b56c93",
+                "parameters": {
+                    "model__n_estimators": 75,
+                    "model__max_samples": 0.6,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 5,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "19b8c91ede3c02ad5ee596f383c96671259021853453e8e5c67592addfa7eb66",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "7e907176194ab7d204dd3e87db78ca106c5e4ce60349a534812620e2c693a2d0",
+                "parameters": {
+                    "model__n_estimators": 75,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.67,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "b2669a9f9fca18e04a71e601a2b2396737f35599a69c8d9a6bd963fa0a3df0e9",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 5,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "cca202b1c72f11d783dc9255e449789a6eca5fe37e0b0814f6259c5b13b6e4ac",
+                "parameters": {
+                    "model__n_estimators": 75,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "a8d9f8afce70bb807df3c7ae85ec8607ea9508807d49804a700c87a12ad56c7b",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__max_samples": 0.6,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 10,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "109fd2b0445e240d36cf88001796f3cc7e20858500841735731927d66bd53cf0",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "0d36c296dca558bc07271be50968c54364e20662e1c0cb088aae960d28c5415e",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "2c5752e0e51402460f5c44fcabd8b53c4c79cb753da8516de5fce5e57791140d",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 20,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "a5cb4b70bbbeebf36935c44d69955c1857fa5cad89552781020ff8f22c226946",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__max_samples": 0.6,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 10,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "449b8e54b64f36fb4dd0c57cd22fdbefd2bce38ed0ad9de2608b688979e352a6",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__max_samples": 0.6,
+                    "model__max_features": 0.67,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "9d236d77373ace7bfab86975fc4b96a6edf79bee65ffcbecd9436225d67438ab",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 5,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "e7248dd398b7eb06ed879b3a0229f48147769e9ca91dcdf9b70539b1f7647d69",
+                "parameters": {
+                    "model__n_estimators": 75,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.67,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 20,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "1f6bfa542b72310b569776441a572b6a3e0872ef093e98f1a10927ba4603e954",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 1.0,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 10,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "3d1d0bdce6c434c4a75f4df0cdccd04ee0379a40cfb759deac06321823ef586d",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.67,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 5,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "814ebc124fff4d71e5a878fb19513ff70c84d3f3cd78cf5c7406750b66018216",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 0.6,
+                    "model__max_features": 0.67,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "538d514baac46f38b8accdf86e2f953b2c96d4ed9b29d58e198b8d58777eb3b9",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 0.83,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": null,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "dd0850f6cff50ace7298e94b5eab7d8e654315cbd0db05fbffd1bc57448c6e05",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 5,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": false
+                }
+            },
+            {
+                "trial_id": "2cd639d3003d2a109e76b0b19a55c099912d74d349aaad7523f7dcda7f1c94e3",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 10,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            },
+            {
+                "trial_id": "035f4b661deb0dcdf6c578ed6e17212d76ced80a476bef4c5dac663669e490b7",
+                "parameters": {
+                    "model__n_estimators": 10,
+                    "model__max_samples": 0.8,
+                    "model__max_features": 1.0,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 10,
+                    "model__bootstrap_features": false,
+                    "model__bootstrap": true
+                }
+            }
+        ],
+        "random_forest": [
+            {
+                "trial_id": "77ec2cdb53287c8fd7d65cf0ca8e40aa15e38d2db693c16e04480d51720a9f96",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "95626d64ecbd3c54680db3efe1540a0e0680cba94ee2a45b5f2fdc6e9b65bb12",
+                "parameters": {
+                    "model__n_estimators": 300,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": 0.67,
+                    "model__max_depth": null,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "da8b41264aaae5da41632e75cb929da38bc10ff15c3a53d9c8df7715c29073f9",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "758da694b3e695229f2a5d9f4db0b0c79572e5c33977e3e2135806fa04f143e6",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 10,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "6d4c55a075c6d6f653a88d5fc8b7fb1e038aa0c952c2e62bc842597d0c5c5a7b",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 5,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "50e092f483d7f8fde7690e1f54dbaa51720560cf4d8ab04e37201deba2390b5a",
+                "parameters": {
+                    "model__n_estimators": 300,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "log2",
+                    "model__max_depth": 5,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "9455cb6290bed0e06bc72458cbe47cc18fe0c889bb1feb49682b010f8715bd36",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": 0.67,
+                    "model__max_depth": null,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "b68a512c521e09e1ddb76d374ccdc4c550faedbb6e2dba0add85a05f7bdc003b",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 15,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "1cddf6f360cee8778623ad861e46a5bafb3a0ea5e01a5bf7b3f21b4b246dff31",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 15,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "3fd5278647e068270ddd400162e22237ead53e0df15158524378d63f7fd606ea",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": null,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "81662b95a2f5af2c4851be129362095931362592db3365a32ccebf7cca7d5f99",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": 1.0,
+                    "model__max_depth": 10,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "2eb08585275af34d62bbd5c60e15e6673e05d342e2ec0385b4fe0714e8ea8f9b",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": 1.0,
+                    "model__max_depth": 5,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "f0a48c30c5304ea2413fb4a5f531816433a1674838e3b7df99cdfd95d1d18554",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "log2",
+                    "model__max_depth": 15,
+                    "model__criterion": "entropy",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "67fa05ee70b5a2ff6906f39af221a80c5e7ede5c5291a285ca34f5242568a74c",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": 1.0,
+                    "model__max_depth": 10,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "fb60aa4b4e5657a88676b15755ce2de071267c3935d1657563e291db973f304c",
+                "parameters": {
+                    "model__n_estimators": 300,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "log2",
+                    "model__max_depth": null,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced_subsample"
+                }
+            },
+            {
+                "trial_id": "97f313278c4a4e09ebe9a94689d8fa3113c2181eac953de8869e0f9ec16a287f",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": 20,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "f77a830583e41108c1009e6b9dec3020cc77c76e2fa29705e84ce3c44ca81ae7",
+                "parameters": {
+                    "model__n_estimators": 300,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 15,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "760a7a7abe6b0ff0372c5972eff129eaa063f7958795650c6a4012c1472394fc",
+                "parameters": {
+                    "model__n_estimators": 300,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 10,
+                    "model__criterion": "gini",
+                    "model__class_weight": "balanced"
+                }
+            },
+            {
+                "trial_id": "81fc70bd8de2835388046166359ad9306afa8115ff682cba95caadcf3d182e7a",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": 0.67,
+                    "model__max_depth": 5,
+                    "model__criterion": "gini",
+                    "model__class_weight": null
+                }
+            },
+            {
+                "trial_id": "c6db8a8ef0fdb540a462074f667d13c31a80ca058f96cff2f1bc08096cbd7811",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": 0.67,
+                    "model__max_depth": 10,
+                    "model__criterion": "entropy",
+                    "model__class_weight": null
+                }
+            }
+        ],
+        "adaboost": [
+            {
+                "trial_id": "25c13cfb9ad916c1910ecf084d970b4193f4f011197d1b10566807ca69360578",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__learning_rate": 0.01,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "1bc6c4d43a88e83cac3a80979df27620b94a63f210a8362032340cbaeed3f003",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__learning_rate": 0.5,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "6e4f37b5a9137c3252a981d17b69e3aa845fbf41b6d37790d59a27de11575057",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__learning_rate": 0.01,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "82631f741061b60b76834e6db8c727bd6854808effed9c8e554aab770054efbb",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 1
+                }
+            },
+            {
+                "trial_id": "d91b9eb3b9c043a642a566a5c45dfc880b58fce6e308f379a95ac73d0e741bf5",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "41c4b7edc02faca4db5583896f8d6ea871dd000285b0a20eb7e8749116101137",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__learning_rate": 0.01,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "66c5b3ecff387b9adbed2c3d4389cf0a4ff9bfaad8df1fcb530978f990102728",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__learning_rate": 1.0,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "a2d79d2762607f7d3b9fdcd1e43800c87379916001257f1e76d34f6245b968e2",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "2ef309e99d296b624c30a84403fa58a58e1e1f33c15d5079cfedffead4243bd7",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 1
+                }
+            },
+            {
+                "trial_id": "10238396ea2289d32a25ff7a1bd2c535c69f895727506a45df559d24442b42e6",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__learning_rate": 0.01,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "320f11407d5f834c5f57813e91a847c1500e09968b41568669a8b8c95fb528a2",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__learning_rate": 0.1,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "66729262d973c2112109b4f0b1d524e0a2f06a84fa276fd3418c44e71d0516de",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 1
+                }
+            },
+            {
+                "trial_id": "e962ff1676e0f62e6d7a946f002c6efa9fd9b822f66b9bbe0d19d19b65fb3255",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__learning_rate": 0.5,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "fc061e0a65161cb2d94ad7f3a06ebba68f826acdf2484c0a8cdf2cf2facb4d56",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__learning_rate": 1.0,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 1
+                }
+            },
+            {
+                "trial_id": "a0bafdb3224ae6e67b64c251150acc01c0f24b4e4ddfbc9b55c823871104504d",
+                "parameters": {
+                    "model__n_estimators": 100,
+                    "model__learning_rate": 0.05,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "2056c9483e02489deeea0553cbbefa10ab78783cfd187e423f3f4e70ff3250a6",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__learning_rate": 1.0,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "80fc5948bf0b19c983bdace75d9ac1cddee1c2fde3247f2fd64f5df57521e311",
+                "parameters": {
+                    "model__n_estimators": 200,
+                    "model__learning_rate": 0.1,
+                    "model__estimator__min_samples_leaf": 10,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "cf1caad898f0c8e540245bcb2e5fd8a1e8e56d1a4b691be8e4cb7209f2154975",
+                "parameters": {
+                    "model__n_estimators": 50,
+                    "model__learning_rate": 0.1,
+                    "model__estimator__min_samples_leaf": 1,
+                    "model__estimator__max_depth": 3
+                }
+            },
+            {
+                "trial_id": "f7077401d2cd66fa209dc73f210159d6dee86a9f7c961671c69e9b91d8e9b206",
+                "parameters": {
+                    "model__n_estimators": 150,
+                    "model__learning_rate": 1.0,
+                    "model__estimator__min_samples_leaf": 2,
+                    "model__estimator__max_depth": 2
+                }
+            },
+            {
+                "trial_id": "2ebfa96bb4e200cb8d5a551614ca3b66d607d2f3f3a54d4aab9cdd17d1ab0de1",
+                "parameters": {
+                    "model__n_estimators": 25,
+                    "model__learning_rate": 0.5,
+                    "model__estimator__min_samples_leaf": 5,
+                    "model__estimator__max_depth": 2
+                }
+            }
+        ],
+        "gradient_boosting": [
+            {
+                "trial_id": "5ebdc33a770ac33097f5991b6060b2703ed9202592900d0c58bab6ba259e88fc",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.1
+                }
+            },
+            {
+                "trial_id": "095a5e39171eb6b23def526aaded143e2d1ab4b39f8f913bc90da65209ebff4a",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.01
+                }
+            },
+            {
+                "trial_id": "4970db95dfaad5ec496b7b13403f4b6fd8da933c469aacb2616c4e7387e1d103",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 50,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "772e51112c8e81338c0fd0c07f32cb20e38953d0dc7d6b16bc4ad3a0eb58539b",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": null,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "9e44786a357c647151028f48aca2509de7e31b0026f1d1faaeaac765d5b3ca66",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.2
+                }
+            },
+            {
+                "trial_id": "5fba0e9003de6e0acad2cdfd65dc4de3ba9ad8ef5455c30173992942c7e5d400",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "bb638691f47a8a9da82908d15d866b989ed9e03925177eaf429965a6be900bb5",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 50,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": "log2",
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "4eea4727da3630cab6923c3d23f1a94a4a1e743e6b32fea413959f2b743c7fdb",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "log2",
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.01
+                }
+            },
+            {
+                "trial_id": "89e87fc43254a6ee7c055b4d61f209ac6423eb3289e20ff320fb61e29196e982",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "log2",
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.03
+                }
+            },
+            {
+                "trial_id": "65c4cf7ea96378c5c2ee52386938b2c7df573cbeb63495ab4af1820c42b83d23",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "log2",
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "ad41858aa038612b6006d1897e1d0c3ce92ac7891580ee2ed7925b24f6d3b5be",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "log2",
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.2
+                }
+            },
+            {
+                "trial_id": "7c9b7259d78a2b5a607f976b5adb655e11cb112efbf9cd49eb8a19017d1e4c6d",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": null,
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.2
+                }
+            },
+            {
+                "trial_id": "76487f2f5df4b808d33055cce1b204fc3878a8f87e9cac481a27e54180cab863",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.1
+                }
+            },
+            {
+                "trial_id": "f5d21a69985974770beedb7179f56fbf38b7fb45fa77587f379c38b339d4f55b",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 100,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 10,
+                    "model__max_features": "log2",
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.01
+                }
+            },
+            {
+                "trial_id": "4af15fa6fd15d6042736f235c6d9227a69eaca915f81183e6644d45401f6fb91",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 50,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.01
+                }
+            },
+            {
+                "trial_id": "30b840f2e2d3436d261b1f29c1b1f4ea2491bfe6862ce700f3c75cfd4f9cbe69",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 5,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": "sqrt",
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.2
+                }
+            },
+            {
+                "trial_id": "6f11b276ecc64b9a673fad3b41a15ab566cfffa90e0bd44f8baea8bcfcee1b45",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 50,
+                    "model__min_samples_split": 20,
+                    "model__min_samples_leaf": 1,
+                    "model__max_features": null,
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.1
+                }
+            },
+            {
+                "trial_id": "63726e83f986b75f05a2f5b92c1e4d3f77ac70f3c4ebf07fb8b5c936fe8ffd33",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": null,
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.03
+                }
+            },
+            {
+                "trial_id": "b6192850a890c66557b87f6913f640b66c42d4058fe7f0c0af4babdd1c38d8fa",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__n_estimators": 150,
+                    "model__min_samples_split": 10,
+                    "model__min_samples_leaf": 5,
+                    "model__max_features": null,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05
+                }
+            },
+            {
+                "trial_id": "50c9caaa8eb8ebeea96b080fd1f8c7831447cf3331f873c720019b05b0679fe3",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__n_estimators": 200,
+                    "model__min_samples_split": 2,
+                    "model__min_samples_leaf": 2,
+                    "model__max_features": "log2",
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.05
+                }
+            }
+        ],
+        "xgboost": [
+            {
+                "trial_id": "04aa6b8946c46a3c19cfed6be173d6d584a87cd3fa6827d82d0df7fa34364a8d",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 0.5,
+                    "model__reg_alpha": 1.0,
+                    "model__n_estimators": 50,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.03,
+                    "model__gamma": 0.0,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "79063aff0369131aa89cbcd1e3ddae63adefadf0db49d7fa625b86fcb6c8c6e5",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 0.1,
+                    "model__n_estimators": 300,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 0.1,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "bbc6193781a64448473c88150605eb3855460b96cdef3fa2ead2e73f70e1d21e",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 1.0,
+                    "model__reg_alpha": 0.1,
+                    "model__n_estimators": 200,
+                    "model__min_child_weight": 3,
+                    "model__max_depth": 8,
+                    "model__learning_rate": 0.05,
+                    "model__gamma": 0.0,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "4e2c13bd6c96e7d14dff7996a0a6a075aaac74c39f82515066ab2c23bd0d267d",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 0.5,
+                    "model__reg_alpha": 0.1,
+                    "model__n_estimators": 300,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 8,
+                    "model__learning_rate": 0.2,
+                    "model__gamma": 0.0,
+                    "model__colsample_bytree": 1.0
+                }
+            },
+            {
+                "trial_id": "ee71cacb3341c4c564cf53517b27579e83802fdc2a57a5a00b1451bae73296c7",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 0.01,
+                    "model__n_estimators": 150,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 6,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 0.0,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "9c65344413f95d138b904aa28f72b257e7d8773ea8c25c125ee6eae2f93a0e71",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 0.5,
+                    "model__reg_alpha": 0.01,
+                    "model__n_estimators": 150,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.2,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 0.67
+                }
+            },
+            {
+                "trial_id": "132544f195868c01b39befb8fe5b0dbf910d84b7130f597e2e9068c292a6b1ca",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 1.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 100,
+                    "model__min_child_weight": 5,
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.03,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "1b77e9f2cb430f4e532594ee7da1c454b5426aa6a7a59eb17f134cf21ae6588b",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 0.01,
+                    "model__n_estimators": 200,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.2,
+                    "model__gamma": 0.1,
+                    "model__colsample_bytree": 0.67
+                }
+            },
+            {
+                "trial_id": "0c213b0249e30bbf4b418759abbcbb2a60c42fffdcd6754903e970ce1f6921d1",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 100,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 8,
+                    "model__learning_rate": 0.1,
+                    "model__gamma": 0.0,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "7bda5fd70794a4d1d87ab5b0f30f16165a19d5a3c9c3e38d7cc1d9d28ff5a4ed",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 2.0,
+                    "model__reg_alpha": 1.0,
+                    "model__n_estimators": 150,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 0.67
+                }
+            },
+            {
+                "trial_id": "bcceb5bac71129b2efe7df5672e1612b252d56f5573fea609259913e7cd17eae",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 1.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 50,
+                    "model__min_child_weight": 5,
+                    "model__max_depth": 4,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 0.5,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "207f6d6008af47b0c0f8ae5d02b5a08a5cc38decb43111f1f316c18f038cfb0d",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 2.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 100,
+                    "model__min_child_weight": 3,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.1,
+                    "model__gamma": 0.5,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "542c1ef60929b90ae23357dc1368536a93d42e01c03d368ed904532e11e00ab9",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 2.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 50,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.1,
+                    "model__gamma": 0.1,
+                    "model__colsample_bytree": 1.0
+                }
+            },
+            {
+                "trial_id": "509ffb4f1f6b6c0f11d1d54fe1114d013830b63844fa5e15b35229f642211b02",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 0.5,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 100,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 2,
+                    "model__learning_rate": 0.05,
+                    "model__gamma": 0.1,
+                    "model__colsample_bytree": 0.67
+                }
+            },
+            {
+                "trial_id": "9982e5afd6b76b2155f950a1d21dff778635c14a7bbcf068bdfd490117cad2c7",
+                "parameters": {
+                    "model__subsample": 0.8,
+                    "model__reg_lambda": 0.5,
+                    "model__reg_alpha": 1.0,
+                    "model__n_estimators": 100,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.05,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 1.0
+                }
+            },
+            {
+                "trial_id": "ea72b1b319150604d1875f9eb15f82eb996703a747548ac98c663acba0805f56",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 2.0,
+                    "model__reg_alpha": 0.01,
+                    "model__n_estimators": 50,
+                    "model__min_child_weight": 5,
+                    "model__max_depth": 3,
+                    "model__learning_rate": 0.03,
+                    "model__gamma": 0.5,
+                    "model__colsample_bytree": 0.67
+                }
+            },
+            {
+                "trial_id": "37fb9d0033510e8d799858869636eae8586aa7bf1a6f18b41125827a10758c98",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 1.0,
+                    "model__reg_alpha": 0.01,
+                    "model__n_estimators": 150,
+                    "model__min_child_weight": 10,
+                    "model__max_depth": 5,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 0.1,
+                    "model__colsample_bytree": 1.0
+                }
+            },
+            {
+                "trial_id": "7bb12158f68d3c08b0744d9b6c6c591e8acbc1e7066a6ab72d650db24ae60102",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 1.0,
+                    "model__reg_alpha": 1.0,
+                    "model__n_estimators": 50,
+                    "model__min_child_weight": 3,
+                    "model__max_depth": 8,
+                    "model__learning_rate": 0.01,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 1.0
+                }
+            },
+            {
+                "trial_id": "bf4e852a6ac5b0e655c4b86e4bbf6754a642585740867aa4108aa7c2aa343151",
+                "parameters": {
+                    "model__subsample": 1.0,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 0.0,
+                    "model__n_estimators": 150,
+                    "model__min_child_weight": 1,
+                    "model__max_depth": 6,
+                    "model__learning_rate": 0.1,
+                    "model__gamma": 0.5,
+                    "model__colsample_bytree": 0.83
+                }
+            },
+            {
+                "trial_id": "f6732394e03df997c7bf9663bb0a990315166a91b4b4a9f7bca67690ddc2f0ad",
+                "parameters": {
+                    "model__subsample": 0.6,
+                    "model__reg_lambda": 5.0,
+                    "model__reg_alpha": 1.0,
+                    "model__n_estimators": 200,
+                    "model__min_child_weight": 5,
+                    "model__max_depth": 6,
+                    "model__learning_rate": 0.03,
+                    "model__gamma": 1.0,
+                    "model__colsample_bytree": 1.0
+                }
+            }
+        ]
+    },
+    "expected_training_sha256": "e4ae8c56e69aef5a6a92c78e5dc5bd3f59fca9fb07c53cbcea45a8ab9beae570",
+    "expected_holdout_sha256": "bf986b07604c95b471140e57837ed3e0546db1f570ea80f882a450830e540f1f",
+    "selected_notebook_model_id": "random_forest",
+    "selected_notebook_parameter_overrides": {
+        "model__class_weight": "balanced_subsample",
+        "model__criterion": "gini",
+        "model__max_depth": null,
+        "model__max_features": "log2",
+        "model__min_samples_leaf": 10,
+        "model__min_samples_split": 10,
+        "model__n_estimators": 150
+    },
+    "dependency_versions": {
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "xgboost": "3.4.1",
+        "mlflow": "3.18.0"
+    },
+    "configuration_ids": {
+        "dummy_classifier-default": "aa1c07b3c64f246dbd426cadfd929c0a463ef2c982eec6636906b5e40e97cec5",
+        "logistic_regression-default": "9b54dbf0ba7ec5d8da18c8c8f93fecff36a81d089dfa0ab0e5d5404e24c78ba7",
+        "decision_tree-default": "a7a26721929a277f7b79f4e8c640c8d59b2e82897bd79d192fa7b97bbd5e4de3",
+        "bagging-default": "9c395559908c725e29ababb35406eefbefbec2ce677fbba997ce9e8a4a97e13a",
+        "random_forest-default": "d2add6d92682d6f5a0b258800488c7cfdbc9cebce712492ac4fc003fd4942eb5",
+        "adaboost-default": "d6cc07651ec051c1540148ee9edac0983f643caa0c3f958358b04dd37295529e",
+        "gradient_boosting-default": "937ee77139bb0a67e8d14c8136849d04ded576b7be51b02bda9c0bf2b50931fc",
+        "xgboost-default": "85ede41f0d7794f94e4897a7cef17ea5add0db495df6b29cf7763307063f031c",
+        "fa9457f9022d5b37a9057df5d4870df95530ca7e911ceac3f417b9092f436638": "3e943a21015705b19de5ee323d0c2549e0b090c8c1d682bd904f3e5a1d818429",
+        "496e3e1fb3cb633aee75f80bf3a9aa62fb0d0cf3d804655ca731b3e970e594e8": "a677ca87150a428d67dce0c828fddbd3e6a702281966c3b89dc582ac4b83768d",
+        "c92caa0c5806a1cda1f76c43bc6893f5f92d3d44deeb63394906db4783b80b5a": "d8572f9047d487788bf961b45b19aa41330214de9236a0ba6dd06dff5f72e06f",
+        "cc6b21dfdf3f0b4772e2c6053724ec66ee06c89b9149f2360e9ef36cf913ebda": "87bb47ce5f3da88130deda63483e30b4d99209020c38980754ef26a7bdbc299b",
+        "df60928105b8cf0df46a7c5998e84a783368886e3415859db187f46e476f16c2": "f79701a3f1afe4b76bf10896b3592e016318c93fe7e5e6df219597fc7d309678",
+        "8d3da28c2e0bc03d250f3b4a6f9e203a834cfe63ef8595b62d77fd56e101fb33": "72c0d0b0915806d80b6c5b391ca94de1489ca729af68b9d0c2ebf31960ca666e",
+        "9d49c025b981fdebd27090931e276a29774e447a6d0f5d4827eac031d8826dc9": "b5e8afed4265df8e199d8a31cb76c2371072b5581f004b7e6aa9338af7779ca9",
+        "411c44ca57f5407b267ec3a8ba6e6267d1ac393995c967ed4e5ca7805ac0cc60": "53efde1ede663a5049e9785324c2242f3622f3c165e753dfbfbf6098a4b63bae",
+        "817791ef021909c1b7766db6f91359ae8b6aff475a6d54ee8fd353a88abf7176": "8184cae86beb47312192e6f16d159e5329dd716e1b00af65f4a4d29dabb2310a",
+        "e4f6989b8fb375d08072972969fe0888962f33b0418b1f79c635bffc9ed5db85": "df7bb768a01f2f9f12bfc2d9dc75b2c1f3d7b51ee2b6a155be6de1b5ee30f239",
+        "5b838a2727aed502c627c9a8a47791398fb461e15609b115f86ac03cccd11f0b": "8ac520c54910603c6693243921140444cf6b8806d46cf520c7e26288d8f39371",
+        "ee595d8e8471822d42b133aa786f0aa0807ac3d449ff300a6b3dde8dfb8f635f": "f2941de5ad77fad09c122206aa9d13c2f7f674a9b5a847e06b1f26b5b3b2dc56",
+        "59aea08a8cc62efc7a92e0eecb278343433c1f7e2739caaacf2a8139a2a561bd": "2b17d6e85573a24fcc42f9cd6987e948fc87c6350065ed5ce924d4485264eff4",
+        "a95068d89fe5b60a09fab6160dca7b4e043681e7aac823deaa168c79a77d7951": "8a3595f72d2dc9863123a8e917889f349614e0d3caa2851415a4cfa249f69d3c",
+        "97ca3f04090bf568acdd3033ed1fb20e1ed2d3c0d6e9f18037c08bde275305f8": "f131ef1c47ebb019ed7902b45a5e2beab9305fe8bab6c2a41f3d054f64fc6c3e",
+        "b033b7d843a61a65745b26b887e13858961ce4bfe9f231106c717d59d2aac6fb": "6dcfad677e0b11f8189a1652b288419cab417c86472e84fbd6ff54c8d9ce38ba",
+        "fe8d8dc24d1eb8ecdb8aa7ccdd4fb6be8265eb0bdd7667a49e10657860c8102e": "5aa183b60a919a7c69aaff5eefe357d3c0609dd21f870efc8a58b7e5ab8e3a33",
+        "30e75195837eb744b877cd7747ebe815c367496e3c03a0fa7071a2f60f92025b": "22b96d969fb9be56f826ec02f8dbb5f725eeb26c78747f200c55d4f7f9dc8e40",
+        "1c9fa01f8df6f5ad9c8c8909a0b5cc8ee455a5949a36672a3a2b90fc2756b45d": "aebc5b044bf3fc247ef087a0255e7fa84ce12569d28b545ceea92a3a6adc6ef4",
+        "76c6b97b1b529b6a2404ed58e796f56e5757b8d982bb4bc33be0f781635c70ca": "2470f062f414dace1e623e0bcd11c0c8352b5285b7c6f1c622d2b90808b1de60",
+        "8af74af2701c13b175dc454507aa9922ffc697f64ac73f00743d20ee28b56c93": "fe57626356d01cf2047ca60eae35a3bbd4cf6292c12cdac5bc63308497e7411b",
+        "19b8c91ede3c02ad5ee596f383c96671259021853453e8e5c67592addfa7eb66": "50311084c317a06f21be3d3c946b36f0267d04216b56b7ebabe23f42a6840cbb",
+        "7e907176194ab7d204dd3e87db78ca106c5e4ce60349a534812620e2c693a2d0": "886194c500fda6ac3542594287dbe706a63b65e2e0753a41f15ae06468de5edb",
+        "b2669a9f9fca18e04a71e601a2b2396737f35599a69c8d9a6bd963fa0a3df0e9": "222fadddf63340dfa23bf056dc6fd470f98c9b8d562e9778b9a5b69d48cdb23a",
+        "cca202b1c72f11d783dc9255e449789a6eca5fe37e0b0814f6259c5b13b6e4ac": "bc0ec81e345fb9b124cbdee5d6b8b526ff9b3f6d1ae0d11832b4bb81b4cbedda",
+        "a8d9f8afce70bb807df3c7ae85ec8607ea9508807d49804a700c87a12ad56c7b": "07b303d7a44f8c796c4c221436a5b23691c4e6a278e7ea73ad40c7c7be2b48e8",
+        "109fd2b0445e240d36cf88001796f3cc7e20858500841735731927d66bd53cf0": "57b92d1ccee64b8f67c24e9c1cb82b771c372737fc63cbb30b7799d2d4beb1e2",
+        "0d36c296dca558bc07271be50968c54364e20662e1c0cb088aae960d28c5415e": "65f9d1bdf7e60d6a4d0b603ff6077da15ced05f1ccee653fbf4a63f4cade669d",
+        "2c5752e0e51402460f5c44fcabd8b53c4c79cb753da8516de5fce5e57791140d": "583bd5da3cd0ee194647f070ea40eb0638d4ef7f371e9b7a150b4f6a8511d28c",
+        "a5cb4b70bbbeebf36935c44d69955c1857fa5cad89552781020ff8f22c226946": "9a144a5e844ed1e06769e8266de658d5a47ed501d01798cbd79772dec3f7d05e",
+        "449b8e54b64f36fb4dd0c57cd22fdbefd2bce38ed0ad9de2608b688979e352a6": "f2421251a09778ea28a5eaa43f6c1375c46fb4d1c7745f6370b6242fa6b2b593",
+        "9d236d77373ace7bfab86975fc4b96a6edf79bee65ffcbecd9436225d67438ab": "98fd4f2f1540ca7c18e075550f803874ca4fe95adb4cd240bc687622f48b4fe3",
+        "e7248dd398b7eb06ed879b3a0229f48147769e9ca91dcdf9b70539b1f7647d69": "4767109ed301a3678f4b25221b6b846bd64ef09403d4881ca6dbf2e4ee12bfb3",
+        "1f6bfa542b72310b569776441a572b6a3e0872ef093e98f1a10927ba4603e954": "e3742da9b93644315905d04880fd9a7d8464dd14a4aab1ecac03c0eb1c20b2d7",
+        "3d1d0bdce6c434c4a75f4df0cdccd04ee0379a40cfb759deac06321823ef586d": "99310f7418b6690aa7e63513d30c61e3e6d2351333469b92478b024e56d57a04",
+        "814ebc124fff4d71e5a878fb19513ff70c84d3f3cd78cf5c7406750b66018216": "49d5ac957b03aad961e309388c5ad7bcdbfb0f88ea770b9dd91b1d70ae72870c",
+        "538d514baac46f38b8accdf86e2f953b2c96d4ed9b29d58e198b8d58777eb3b9": "2cd03c1a4f5102d22c0c91894048b33d16038073ff20dea63cac5f4f1aa25fb8",
+        "dd0850f6cff50ace7298e94b5eab7d8e654315cbd0db05fbffd1bc57448c6e05": "855cffb4a4a081b001bf191afe328f0b728e0af356d5fb58af0a531608682583",
+        "2cd639d3003d2a109e76b0b19a55c099912d74d349aaad7523f7dcda7f1c94e3": "d5188bf56faabeec91c90da599cec5571d9587634fa0dfce963cbd0f1eb81709",
+        "035f4b661deb0dcdf6c578ed6e17212d76ced80a476bef4c5dac663669e490b7": "d9b60863816288068692e7de234929cfde13297cda15908379628a8186dce764",
+        "77ec2cdb53287c8fd7d65cf0ca8e40aa15e38d2db693c16e04480d51720a9f96": "d0482655f3d92a3c31a2613f1417d8b5dfe271e26a2ca7f247f3eed2afda4d25",
+        "95626d64ecbd3c54680db3efe1540a0e0680cba94ee2a45b5f2fdc6e9b65bb12": "742091c412d01abc73faea40d7b32bf181df790824a049c95a679cc672ec9549",
+        "da8b41264aaae5da41632e75cb929da38bc10ff15c3a53d9c8df7715c29073f9": "77d717d594f76cf8e600fc72cfc26aeaea3112d68f1e0aa11df613eff2f0588b",
+        "758da694b3e695229f2a5d9f4db0b0c79572e5c33977e3e2135806fa04f143e6": "ffb4937e5b58ac70bf83062b7362670af7bcd06f71f77df5c3b820f12e7c9195",
+        "6d4c55a075c6d6f653a88d5fc8b7fb1e038aa0c952c2e62bc842597d0c5c5a7b": "849405da9b9a72d9109a8ad873ab89f79e002ec44e776bf038128ff08de4792c",
+        "50e092f483d7f8fde7690e1f54dbaa51720560cf4d8ab04e37201deba2390b5a": "e440bf0138fcbc205a51eff686e9b874d8ae089cd0be10ea0d0d4c0ccfbfe41a",
+        "9455cb6290bed0e06bc72458cbe47cc18fe0c889bb1feb49682b010f8715bd36": "a3075dd169b9e8ccd5653a156538f54ebec9078d52132ac9ed11dbe8265498fe",
+        "b68a512c521e09e1ddb76d374ccdc4c550faedbb6e2dba0add85a05f7bdc003b": "67dee634b8a0fae73f39584fe8a87a02c7d8acc2fba24d8be3c9b1f2651bf925",
+        "1cddf6f360cee8778623ad861e46a5bafb3a0ea5e01a5bf7b3f21b4b246dff31": "f08b24e98d8c4791181b64c1dfb5015715dc10900569d882adf7dbac0874eea9",
+        "3fd5278647e068270ddd400162e22237ead53e0df15158524378d63f7fd606ea": "00fd29e4fbd0ee34abf9c8b5359e5d96e1d3494a494d996342b203db4f1a4156",
+        "81662b95a2f5af2c4851be129362095931362592db3365a32ccebf7cca7d5f99": "ecaaf41f03244564466e9f208311e1b1ac651b6b733fdc216c2e36a852d035ab",
+        "2eb08585275af34d62bbd5c60e15e6673e05d342e2ec0385b4fe0714e8ea8f9b": "32b3a3058ae5b0faf213f05d83ee2b4978ec397624b7465f17017fef8f33457c",
+        "f0a48c30c5304ea2413fb4a5f531816433a1674838e3b7df99cdfd95d1d18554": "a3fd7bb7e963527114f97ecc48510b8151d81ebfbefc65a89f3186862f466b38",
+        "67fa05ee70b5a2ff6906f39af221a80c5e7ede5c5291a285ca34f5242568a74c": "20af883afb4e19cfb5aa2ad76ba023e9f6c869d811c1189d7d1c97064ae13119",
+        "fb60aa4b4e5657a88676b15755ce2de071267c3935d1657563e291db973f304c": "68e31bf16eee509e34011ee723be18d1d477898072a9b8e802986eeec68bca39",
+        "97f313278c4a4e09ebe9a94689d8fa3113c2181eac953de8869e0f9ec16a287f": "bb26ff3f19b6b56fc7e13cb09f051ec8d44f9c9a2c629812679ecb3581c8cfd2",
+        "f77a830583e41108c1009e6b9dec3020cc77c76e2fa29705e84ce3c44ca81ae7": "84f4fbc61dab7c2a21dd0ce4126c1cd9d1cc1fc972c53fb0bad1dd3f55159e91",
+        "760a7a7abe6b0ff0372c5972eff129eaa063f7958795650c6a4012c1472394fc": "5949479ec555594c793eb3d0dd17507426f51f7b16c5fe1c4734574e889d2f53",
+        "81fc70bd8de2835388046166359ad9306afa8115ff682cba95caadcf3d182e7a": "6196e8a6567623b2211db59637b7bf4756bf1b561d620003f5074f6f66ba8980",
+        "c6db8a8ef0fdb540a462074f667d13c31a80ca058f96cff2f1bc08096cbd7811": "510aeea78418feb2fafd6302700f661846e90ef4717ebbdc01a8a45072249358",
+        "25c13cfb9ad916c1910ecf084d970b4193f4f011197d1b10566807ca69360578": "8ad2daedb15a06371ddbcc5b068241f3c14e48e9b89e422fe3cff86a1923181f",
+        "1bc6c4d43a88e83cac3a80979df27620b94a63f210a8362032340cbaeed3f003": "851e6e36c9f7313b47d0ae796c1b5cf38827f2db468f3d00306579e1b34148a1",
+        "6e4f37b5a9137c3252a981d17b69e3aa845fbf41b6d37790d59a27de11575057": "6e36ba580b36f7870afd0ce703f937c5d3ab32f4c596a99b1e3532741202bfb5",
+        "82631f741061b60b76834e6db8c727bd6854808effed9c8e554aab770054efbb": "bf6641cc345d5bc98ce41e18a83d5b5baacd414b6a8fc7bb68ffd1372d5c277b",
+        "d91b9eb3b9c043a642a566a5c45dfc880b58fce6e308f379a95ac73d0e741bf5": "a72c85bc5530124459d1b1a70735cfb575dd47a8b38a27f529dfeedef203f441",
+        "41c4b7edc02faca4db5583896f8d6ea871dd000285b0a20eb7e8749116101137": "8cac69b2a374d7a54d5c369c507ac17c3307f7bb5da0e8893e44b0d7309efa88",
+        "66c5b3ecff387b9adbed2c3d4389cf0a4ff9bfaad8df1fcb530978f990102728": "32b95d195352e0b21c65c9a988944efee4ba44ecb5c7b42c221eb51b85ac7784",
+        "a2d79d2762607f7d3b9fdcd1e43800c87379916001257f1e76d34f6245b968e2": "633a8795f337829d8def503bd0b7dd53968d1d762d8ec66a95a134688ce3b41b",
+        "2ef309e99d296b624c30a84403fa58a58e1e1f33c15d5079cfedffead4243bd7": "46e46af992ff01f5c825f8c1ef9612d105d16eb1ffb6f644f6b13f87d92570cc",
+        "10238396ea2289d32a25ff7a1bd2c535c69f895727506a45df559d24442b42e6": "abf6c7b3f215c118a88e255ca399fac60758fbd8bccf6c72660f65d0313421a2",
+        "320f11407d5f834c5f57813e91a847c1500e09968b41568669a8b8c95fb528a2": "204449500d04e67c4e097d3d9c84ba7096e565a957c6791960ead5e6c93a51ec",
+        "66729262d973c2112109b4f0b1d524e0a2f06a84fa276fd3418c44e71d0516de": "e052c7626a99053fc5a32a7255cd653d70306a3ab064a52ae935e2315988f4f5",
+        "e962ff1676e0f62e6d7a946f002c6efa9fd9b822f66b9bbe0d19d19b65fb3255": "76a0251d932e21118875c6ec206db6cb2fe0b060d4a7598d7a6262bc6ec6ce84",
+        "fc061e0a65161cb2d94ad7f3a06ebba68f826acdf2484c0a8cdf2cf2facb4d56": "f8b3f622dff521e9be4290f8760608dd5e1f728b61c5666ef21059d0594ffcd0",
+        "a0bafdb3224ae6e67b64c251150acc01c0f24b4e4ddfbc9b55c823871104504d": "cd8f668cbdc4874adaddb6cfaea8f45537cc7d026c6c06e1c275fa295a69a80e",
+        "2056c9483e02489deeea0553cbbefa10ab78783cfd187e423f3f4e70ff3250a6": "200468b4c8bf8bef85f7f96de555dbf3ad972dd9b9bc9f559c67b1d4a29527af",
+        "80fc5948bf0b19c983bdace75d9ac1cddee1c2fde3247f2fd64f5df57521e311": "8a14cefcf00291c676d0218cf7cfef4c68930a0d8baa225016e76c9cf50ec047",
+        "cf1caad898f0c8e540245bcb2e5fd8a1e8e56d1a4b691be8e4cb7209f2154975": "6216a8167bad80dc14a7ca7f7a9cd6552043ea5181da381efd815b4938253425",
+        "f7077401d2cd66fa209dc73f210159d6dee86a9f7c961671c69e9b91d8e9b206": "37253f412ab8958bbf892b243910dfe77d54af263f9bb3a6a11416906f3df68e",
+        "2ebfa96bb4e200cb8d5a551614ca3b66d607d2f3f3a54d4aab9cdd17d1ab0de1": "c9ad7bf58f6ba87b2825246b61c362d409815ce6e64391518ad303fc3bca52de",
+        "5ebdc33a770ac33097f5991b6060b2703ed9202592900d0c58bab6ba259e88fc": "fd99f47967840ede2dc9ba0f60b5c498d9d4c72b376038ec3f2f8d17a5fa6cdf",
+        "095a5e39171eb6b23def526aaded143e2d1ab4b39f8f913bc90da65209ebff4a": "3523e6f57e79f114afefd51add5a858295ea51053d69fcd6bea5e2a2610148db",
+        "4970db95dfaad5ec496b7b13403f4b6fd8da933c469aacb2616c4e7387e1d103": "408c708c25cef5f62e3a79b053f9cd20cd3bb56c434d900b922af9808c27c700",
+        "772e51112c8e81338c0fd0c07f32cb20e38953d0dc7d6b16bc4ad3a0eb58539b": "17601da1772813955dca2f196b110a661fa6c8df8112d3a60c870515794b3ee7",
+        "9e44786a357c647151028f48aca2509de7e31b0026f1d1faaeaac765d5b3ca66": "6119141650a5e3eac41af10e17c98555cfc72310645c8c8e6cc84d884394c407",
+        "5fba0e9003de6e0acad2cdfd65dc4de3ba9ad8ef5455c30173992942c7e5d400": "53c3aee52e5d66316a930ed2b59187666f1671a40cc968857c08c279aaf1045a",
+        "bb638691f47a8a9da82908d15d866b989ed9e03925177eaf429965a6be900bb5": "072c090b8ab6a1067b39e4d4166d2a5bcead41af17a99cf68b6cd71646e9361b",
+        "4eea4727da3630cab6923c3d23f1a94a4a1e743e6b32fea413959f2b743c7fdb": "98d7961d38101c2d27579562ae745ea0676fa110bd5b37a7cda36b5c0e499262",
+        "89e87fc43254a6ee7c055b4d61f209ac6423eb3289e20ff320fb61e29196e982": "24dbb772a3a92f271766f4025f65e280f70c69a6b6592fa8f94f9b67e762213f",
+        "65c4cf7ea96378c5c2ee52386938b2c7df573cbeb63495ab4af1820c42b83d23": "16c21e545c741ecb6a1e6732c2c71d73601b79120269816e0fc0958b3bf08b29",
+        "ad41858aa038612b6006d1897e1d0c3ce92ac7891580ee2ed7925b24f6d3b5be": "931c2183f38450d2070538d7f9434a5bbba1a929a703d4ed74caf10877ea3174",
+        "7c9b7259d78a2b5a607f976b5adb655e11cb112efbf9cd49eb8a19017d1e4c6d": "3fff92603aba4183f1059b9374e818a1d2e1e2a2095ddd97aad1a78242c7dec3",
+        "76487f2f5df4b808d33055cce1b204fc3878a8f87e9cac481a27e54180cab863": "12c34fbc437feebe71649a0121c34d9725cf75356c79d3d78692ddd6106fb26d",
+        "f5d21a69985974770beedb7179f56fbf38b7fb45fa77587f379c38b339d4f55b": "29761ad7297352c73bef55a39dccd6e30e29fc14bcfc3919ee011025520b78da",
+        "4af15fa6fd15d6042736f235c6d9227a69eaca915f81183e6644d45401f6fb91": "14bdad24c109dc3c7c0d216eac3ccf2fa9e81f254d741ef685ef19eda96b9e0c",
+        "30b840f2e2d3436d261b1f29c1b1f4ea2491bfe6862ce700f3c75cfd4f9cbe69": "0a37a118a693961d395b9e42aa420b809358bd6aea273493b6dd33abc5e10a6b",
+        "6f11b276ecc64b9a673fad3b41a15ab566cfffa90e0bd44f8baea8bcfcee1b45": "b66eacd14ea9d0f21a592c60f2bb044e7e2084f6e9a2c026711bfa7aa10df831",
+        "63726e83f986b75f05a2f5b92c1e4d3f77ac70f3c4ebf07fb8b5c936fe8ffd33": "86a9ac16666cbdf7907b3e40260dbf66db3a72c226be2b7ac0478d53167842c6",
+        "b6192850a890c66557b87f6913f640b66c42d4058fe7f0c0af4babdd1c38d8fa": "b435211b6eaaeb4cb8307e98c2c5373c35f7a513df003e11df8ae6c00e9d19ca",
+        "50c9caaa8eb8ebeea96b080fd1f8c7831447cf3331f873c720019b05b0679fe3": "9b7532c50a36eda1d1a4526380209324b20b98044bf6a0fdcfc0de042baa01b2",
+        "04aa6b8946c46a3c19cfed6be173d6d584a87cd3fa6827d82d0df7fa34364a8d": "3c5f55f3ee9690d38d6b1ff7434b393a4e47dff871e08c9761ee2113b8076a5c",
+        "79063aff0369131aa89cbcd1e3ddae63adefadf0db49d7fa625b86fcb6c8c6e5": "9793cd5e4cce57262da246a793748cea970ad97b55d7c920ebbf0125887a4b71",
+        "bbc6193781a64448473c88150605eb3855460b96cdef3fa2ead2e73f70e1d21e": "92b2b0d3fdb90190df219f5a070b537af014cced77545a49edc483d5539c8c04",
+        "4e2c13bd6c96e7d14dff7996a0a6a075aaac74c39f82515066ab2c23bd0d267d": "bcd17020c0741094e3cd620d39993deb0b05827d8fa09a2ec0987b154a7649a7",
+        "ee71cacb3341c4c564cf53517b27579e83802fdc2a57a5a00b1451bae73296c7": "60891a8fc469eea1ee89bc9b2c8be29ef681b8219dd6b4b01f7ab384739084ee",
+        "9c65344413f95d138b904aa28f72b257e7d8773ea8c25c125ee6eae2f93a0e71": "77364152d85fee837e3667a33b11a993af76c9fdd61c304db43be256ab7f3379",
+        "132544f195868c01b39befb8fe5b0dbf910d84b7130f597e2e9068c292a6b1ca": "debfffc0b5e57707e3a2432c566dbc7f71cd82356998002716038ba2a67dc119",
+        "1b77e9f2cb430f4e532594ee7da1c454b5426aa6a7a59eb17f134cf21ae6588b": "5347dbbadfc50e5ea51856cd4393b90dfdc8ae7467902547bd085f5df1e4ec27",
+        "0c213b0249e30bbf4b418759abbcbb2a60c42fffdcd6754903e970ce1f6921d1": "3d402cb723f97c5d88f17981e55234595400c115820bb77f67571c0392c9d49b",
+        "7bda5fd70794a4d1d87ab5b0f30f16165a19d5a3c9c3e38d7cc1d9d28ff5a4ed": "18edc409a3a922ef2f9e916d7eb874abd0f72a576fa2f4d282d43923b7afa9d3",
+        "bcceb5bac71129b2efe7df5672e1612b252d56f5573fea609259913e7cd17eae": "3d56f4e0e3b210028a32e2cbb09d07ec7fa01ec7bbba9a80713922312217f6e9",
+        "207f6d6008af47b0c0f8ae5d02b5a08a5cc38decb43111f1f316c18f038cfb0d": "1702ebd7700a70f1dc67357eff9c0539a0b63fe7edad3e12b366df1c602382ae",
+        "542c1ef60929b90ae23357dc1368536a93d42e01c03d368ed904532e11e00ab9": "b2fab986ba63ea206586fc8984786a619a4e8340094b83b53dc0afe9bd06dfaa",
+        "509ffb4f1f6b6c0f11d1d54fe1114d013830b63844fa5e15b35229f642211b02": "a83bac7acf70d6d90e9f85672ac3280a574c9c6c2939b88fd6c09ee0e578d0ad",
+        "9982e5afd6b76b2155f950a1d21dff778635c14a7bbcf068bdfd490117cad2c7": "5bbe6131724ccaa1187e3bb619dc30dd60de175b635a4dc26e68cd24da0232c5",
+        "ea72b1b319150604d1875f9eb15f82eb996703a747548ac98c663acba0805f56": "7cb00981303a30de9a7d451c8e30e93eedce53697d13dc64032cdbf4159dc931",
+        "37fb9d0033510e8d799858869636eae8586aa7bf1a6f18b41125827a10758c98": "39454259f49d18168500dc4875b5c0ea6c364780217bc9cbfaede8148625554d",
+        "7bb12158f68d3c08b0744d9b6c6c591e8acbc1e7066a6ab72d650db24ae60102": "ae1cdc2482048445c7843fc97a690518be2779e70870a7a542dd31a9ee7c0f7d",
+        "bf4e852a6ac5b0e655c4b86e4bbf6754a642585740867aa4108aa7c2aa343151": "bff322af73a0563c82b4a0fe66de8648ccc1d66cde768e1133656008fd90b0b2",
+        "f6732394e03df997c7bf9663bb0a990315166a91b4b4a9f7bca67690ddc2f0ad": "3a1c3df20d77a6488677e0120dff7c850a59a3823dd670db32febb5f650d7d7b"
+    },
+    "selection_policy": {
+        "ranking_columns": [
+            "mean_test_f1_macro",
+            "mean_test_faulty_recall",
+            "std_test_f1_macro",
+            "configuration_id",
+            "configuration_source"
+        ],
+        "ranking_ascending": [
+            false,
+            false,
+            true,
+            true,
+            true
+        ],
+        "compare_default_and_best_tuned_per_model": true
+    },
+    "pipeline_step_layouts": {
+        "dummy_classifier": [
+            "imputer",
+            "model"
+        ],
+        "logistic_regression": [
+            "imputer",
+            "scaler",
+            "model"
+        ],
+        "decision_tree": [
+            "imputer",
+            "model"
+        ],
+        "bagging": [
+            "imputer",
+            "model"
+        ],
+        "random_forest": [
+            "imputer",
+            "model"
+        ],
+        "adaboost": [
+            "imputer",
+            "model"
+        ],
+        "gradient_boosting": [
+            "imputer",
+            "model"
+        ],
+        "xgboost": [
+            "imputer",
+            "model"
+        ]
+    },
+    "preprocessing_parameters": {
+        "dummy_classifier": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "logistic_regression": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            },
+            "scaler": {
+                "copy": true,
+                "with_mean": true,
+                "with_std": true
+            }
+        },
+        "decision_tree": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "bagging": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "random_forest": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "adaboost": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "gradient_boosting": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        },
+        "xgboost": {
+            "imputer": {
+                "add_indicator": false,
+                "copy": true,
+                "fill_value": null,
+                "keep_empty_features": true,
+                "missing_values": {
+                    "__modeling_float__": "NaN"
+                },
+                "strategy": "median"
+            }
+        }
+    }
+}

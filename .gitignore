@@ -1,0 +1,111 @@
+# ==============================================================================
+# Predictive Maintenance AIML Capstone
+# Repository publication safeguards
+# ==============================================================================
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Notebook checkpoints and local notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Credentials and environment configuration
+.env
+.env.*
+.netrc
+.git-credentials
+credentials.json
+secrets.json
+token.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE configuration
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.bak
+*.backup
+tmp/
+temp/
+.cache/
+
+# Local experiment tracking databases
+mlruns/
+mlartifacts/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Generated workflow and local execution outputs
+/artifacts/
+/validation/
+/logs/
+/reports/
+/outputs/
+/checkpoints/
+/independent_tests/
+
+# Generated data partitions
+/data/train.csv
+/data/test.csv
+/data/cleaned_data.csv
+/data/prepared/
+/data/processed/
+
+# Model checkpoints and temporary models
+/models/checkpoints/
+/models/synthetic/
+/models/temporary/
+*.pkl
+*.pickle
+
+# Ignore unapproved Joblib models
+*.joblib
+
+# Explicitly preserve the verified notebook model
+!/models/best_model.joblib
+
+# Compressed local artifacts
+*.zip
+*.tar
+*.tar.gz
+
+# Preserve approved source files and documentation
+!/src/
+!/tests/
+!/config/
+!/docs/
+!/README.md
+!/requirements.txt
+!/.github/

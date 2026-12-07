@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "engine_data.csv",
+  "file_format": "csv",
+  "expected_columns": [
+    "Engine_RPM",
+    "Lub_Oil_Pressure",
+    "Fuel_Pressure",
+    "Coolant_Pressure",
+    "Lub_Oil_Temperature",
+    "Coolant_Temperature",
+    "Engine_Condition"
+  ],
+  "feature_columns": [
+    "Engine_RPM",
+    "Lub_Oil_Pressure",
+    "Fuel_Pressure",
+    "Coolant_Pressure",
+    "Lub_Oil_Temperature",
+    "Coolant_Temperature"
+  ],
+  "target_column": "Engine_Condition",
+  "feature_count": 6,
+  "expected_column_count": 7,
+  "valid_target_values": [
+    0,
+    1
+  ],
+  "target_label_mapping": {
+    "0": "Normal",
+    "1": "Faulty"
+  },
+  "column_aliases": {
+    "Engine_RPM": [
+      "Engine_RPM",
+      "Engine rpm",
+      "Engine RPM"
+    ],
+    "Lub_Oil_Pressure": [
+      "Lub_Oil_Pressure",
+      "Lub oil pressure"
+    ],
+    "Fuel_Pressure": [
+      "Fuel_Pressure",
+      "Fuel pressure"
+    ],
+    "Coolant_Pressure": [
+      "Coolant_Pressure",
+      "Coolant pressure"
+    ],
+    "Lub_Oil_Temperature": [
+      "Lub_Oil_Temperature",
+      "lub oil temp",
+      "Lub oil temperature"
+    ],
+    "Coolant_Temperature": [
+      "Coolant_Temperature",
+      "Coolant temp",
+      "Coolant temperature"
+    ],
+    "Engine_Condition": [
+      "Engine_Condition",
+      "Engine Condition"
+    ]
+  },
+  "feature_metadata": {
+    "Engine_RPM": {
+      "display_name": "Engine RPM",
+      "description": "Number of engine revolutions per minute.",
+      "unit": "RPM",
+      "data_type": "numeric",
+      "category": "Engine Speed",
+      "role": "feature"
+    },
+    "Lub_Oil_Pressure": {
+      "display_name": "Lubricating Oil Pressure",
+      "description": "Pressure of lubricating oil in the engine.",
+      "unit": "bar or kPa - not confirmed",
+      "data_type": "numeric",
+      "category": "Pressure",
+      "role": "feature"
+    },
+    "Fuel_Pressure": {
+      "display_name": "Fuel Pressure",
+      "description": "Pressure at which fuel is supplied to the engine.",
+      "unit": "bar or kPa - not confirmed",
+      "data_type": "numeric",
+      "category": "Pressure",
+      "role": "feature"
+    },
+    "Coolant_Pressure": {
+      "display_name": "Coolant Pressure",
+      "description": "Pressure within the engine cooling system.",
+      "unit": "bar or kPa - not confirmed",
+      "data_type": "numeric",
+      "category": "Pressure",
+      "role": "feature"
+    },
+    "Lub_Oil_Temperature": {
+      "display_name": "Lubricating Oil Temperature",
+      "description": "Temperature of lubricating oil.",
+      "unit": "Degrees Celsius",
+      "data_type": "numeric",
+      "category": "Temperature",
+      "role": "feature"
+    },
+    "Coolant_Temperature": {
+      "display_name": "Coolant Temperature",
+      "description": "Temperature of engine coolant.",
+      "unit": "Degrees Celsius",
+      "data_type": "numeric",
+      "category": "Temperature",
+      "role": "feature"
+    },
+    "Engine_Condition": {
+      "display_name": "Engine Condition",
+      "description": "Recorded binary engine health condition.",
+      "unit": "Binary Class",
+      "data_type": "integer",
+      "category": "Engine Health",
+      "role": "target",
+      "allowed_values": [
+        0,
+        1
+      ]
+    }
+  },
+  "allow_unexpected_columns": false,
+  "target_semantics_independently_verified": false,
+  "engineering_limits_confirmed": false
+}

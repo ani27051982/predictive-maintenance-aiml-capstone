@@ -1,0 +1,90 @@
+{
+    "signature_version": "1.0.0",
+    "input": {
+        "type": "tabular",
+        "feature_count": 6,
+        "feature_order": [
+            "Engine_RPM",
+            "Lub_Oil_Pressure",
+            "Fuel_Pressure",
+            "Coolant_Pressure",
+            "Lub_Oil_Temperature",
+            "Coolant_Temperature"
+        ],
+        "additional_features_allowed": false,
+        "features": [
+            {
+                "name": "Engine_RPM",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            },
+            {
+                "name": "Lub_Oil_Pressure",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            },
+            {
+                "name": "Fuel_Pressure",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            },
+            {
+                "name": "Coolant_Pressure",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            },
+            {
+                "name": "Lub_Oil_Temperature",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            },
+            {
+                "name": "Coolant_Temperature",
+                "dtype": "float64",
+                "required": true,
+                "allow_missing": true,
+                "allow_infinite": false
+            }
+        ],
+        "preprocessing": "Fitted preprocessing is embedded in the pipeline."
+    },
+    "output": {
+        "predicted_class": {
+            "dtype": "int64",
+            "allowed_values": [
+                0,
+                1
+            ]
+        },
+        "faulty_class_probability": {
+            "dtype": "float64",
+            "minimum": 0.0,
+            "maximum": 1.0
+        },
+        "class_mapping": {
+            "0": "Normal",
+            "1": "Faulty"
+        },
+        "classification_threshold": 0.5,
+        "decision_rule": "Faulty when faulty-class probability is greater than or equal to threshold."
+    },
+    "measurement_units": {
+        "Engine_RPM": "revolutions per minute",
+        "Lub_Oil_Pressure": "unconfirmed",
+        "Fuel_Pressure": "unconfirmed",
+        "Coolant_Pressure": "unconfirmed",
+        "Lub_Oil_Temperature": "unconfirmed",
+        "Coolant_Temperature": "unconfirmed"
+    },
+    "model_sha256": "20a3a2727ef8c4d433dc4ea9412f90265a665f9f076556f570ce9d662101715b"
+}
