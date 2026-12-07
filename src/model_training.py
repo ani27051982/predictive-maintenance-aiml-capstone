@@ -177,6 +177,28 @@ def run_training(args):
                 "holdout_used": "false"
             })
 
+            # Record explicit configuration identity for every run.
+            # Default configurations have no tuned overrides,
+            # but must still contain scalar parameter evidence.
+
+            configuration_identity = {
+                "pm_model_id": str(model_id),
+
+                "pm_trial_id": str(trial_id),
+
+                "pm_configuration_source": str(
+                    configuration["configuration_source"]
+                ),
+
+                "pm_configuration_id": str(
+                    config["configuration_ids"][trial_id]
+                )
+            }
+
+            mlflow.log_params(configuration_identity)
+
+            # Preserve the original tuned parameter keys and values.
+
             mlflow.log_params({
                 key: str(value)
 
@@ -184,6 +206,37 @@ def run_training(args):
                     configuration["parameters"].items()
                 )
             })
+
+            # Log effective scalar pipeline parameters separately.
+            # Complex estimator objects remain in the existing
+            # complete_pipeline_parameters.json artifact.
+
+            effective_scalar_parameters = {}
+
+            for parameter_name, parameter_value in (
+                pipeline.get_params(deep=True).items()
+            ):
+
+                if (
+                    parameter_value is None
+
+                    or isinstance(
+                        parameter_value,
+                        (str, int, float, bool)
+                    )
+                ):
+
+                    parameter_text = str(parameter_value)
+
+                    if len(parameter_text) <= 500:
+
+                        effective_scalar_parameters[
+                            f"effective.{parameter_name}"
+                        ] = parameter_text
+
+            mlflow.log_params(
+                effective_scalar_parameters
+            )
 
             full_parameters = {
                 key: str(value)

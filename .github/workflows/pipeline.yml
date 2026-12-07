@@ -943,10 +943,311 @@ jobs:
         # Exact trial identities and parameter values are
         # independently reconciled during Cell 79.
 
-        if len(parameterized_runs) < 128:
+        from collections import Counter
+        import math
+
+        plan = json.loads(
+            Path(
+                "config/modeling_experiment_plan.json"
+            ).read_text(encoding="utf-8")
+        )
+
+        expected = {}
+
+        for model_id in (
+            plan["baseline_model_ids"]
+            + plan["candidate_model_ids"]
+        ):
+
+            trial_id = f"{model_id}-default"
+
+            if trial_id in expected:
+                raise RuntimeError("Duplicate default trial.")
+
+            expected[trial_id] = {
+                "model_id": model_id,
+                "source": "DEFAULT",
+                "parameters": {}
+            }
+
+        for model_id, trials in (
+            plan["approved_trials"].items()
+        ):
+
+            for trial in trials:
+
+                trial_id = trial["trial_id"]
+
+                if trial_id in expected:
+                    raise RuntimeError("Duplicate tuned trial.")
+
+                expected[trial_id] = {
+                    "model_id": model_id,
+                    "source": "TUNED",
+                    "parameters": trial["parameters"]
+                }
+
+        if set(expected) != set(plan["configuration_ids"]):
+            raise RuntimeError("Configuration registry mismatch.")
+
+        default_count = sum(
+            item["source"] == "DEFAULT"
+            for item in expected.values()
+        )
+
+        tuned_count = sum(
+            item["source"] == "TUNED"
+            for item in expected.values()
+        )
+
+        if default_count != 8 or tuned_count != 120:
+            raise RuntimeError("Unexpected experiment plan counts.")
+
+        configuration_runs = [
+            run
+            for run in runs
+            if (
+                run.data.tags.get("trial_id") is not None
+                or run.data.tags.get("configuration_source")
+                in {"DEFAULT", "TUNED"}
+            )
+        ]
+
+        observed_counts = Counter(
+            run.data.tags.get("trial_id")
+            for run in configuration_runs
+        )
+
+        missing_trials = sorted(
+            set(expected) - set(observed_counts)
+        )
+
+        unexpected_trials = sorted(
+            str(trial_id)
+            for trial_id in (
+                set(observed_counts) - set(expected)
+            )
+        )
+
+        duplicate_trials = sorted(
+            str(trial_id)
+            for trial_id, count in observed_counts.items()
+            if count != 1
+        )
+
+        errors = []
+
+        if missing_trials:
+            errors.append({
+                "missing_trials": missing_trials
+            })
+
+        if unexpected_trials:
+            errors.append({
+                "unexpected_trials": unexpected_trials
+            })
+
+        if duplicate_trials:
+            errors.append({
+                "duplicate_trials": duplicate_trials
+            })
+
+        verified_configuration_runs = []
+
+        for run in configuration_runs:
+
+            tags = run.data.tags
+            params = run.data.params
+            metrics = run.data.metrics
+
+            trial_id = tags.get("trial_id")
+
+            if trial_id not in expected:
+                continue
+
+            specification = expected[trial_id]
+
+            expected_identity = {
+                "pm_model_id":
+                    specification["model_id"],
+
+                "pm_trial_id":
+                    trial_id,
+
+                "pm_configuration_source":
+                    specification["source"],
+
+                "pm_configuration_id":
+                    str(
+                        plan["configuration_ids"][trial_id]
+                    )
+            }
+
+            problems = []
+
+            if run.info.status != "FINISHED":
+                problems.append("Run not FINISHED")
+
+            if tags.get("model_id") != specification["model_id"]:
+                problems.append("Incorrect model identity")
+
+            if (
+                tags.get("configuration_source")
+                != specification["source"]
+            ):
+                problems.append("Incorrect configuration source")
+
+            if tags.get("holdout_used") != "false":
+                problems.append("Invalid holdout governance tag")
+
+            for key, value in expected_identity.items():
+
+                if params.get(key) != str(value):
+
+                    problems.append(
+                        f"Incorrect identity parameter: {key}"
+                    )
+
+            for key, value in (
+                specification["parameters"].items()
+            ):
+
+                if params.get(key) != str(value):
+
+                    problems.append(
+                        f"Incorrect tuned parameter: {key}"
+                    )
+
+            if not any(
+                key.startswith("effective.")
+                for key in params
+            ):
+
+                problems.append(
+                    "Effective scalar parameters missing"
+                )
+
+            primary_metric = (
+                "mean_test_" + plan["primary_metric"]
+            )
+
+            if primary_metric not in metrics:
+
+                problems.append(
+                    "Primary cross-validation metric missing"
+                )
+
+            elif not math.isfinite(
+                float(metrics[primary_metric])
+            ):
+
+                problems.append(
+                    "Primary metric is not finite"
+                )
+
+            artifact_names = {
+                artifact.path
+
+                for artifact in client.list_artifacts(
+                    run.info.run_id
+                )
+            }
+
+            required_artifacts = {
+                "complete_pipeline_parameters.json",
+                "configuration.json"
+            }
+
+            if not required_artifacts.issubset(
+                artifact_names
+            ):
+
+                problems.append(
+                    "Required configuration artifacts missing"
+                )
+
+            if problems:
+
+                errors.append({
+                    "trial_id": trial_id,
+                    "problems": problems
+                })
+
+            else:
+
+                verified_configuration_runs.append(run)
+
+        reconciliation = {
+            "expected_default_runs": default_count,
+
+            "expected_tuned_runs": tuned_count,
+
+            "expected_configuration_runs": len(expected),
+
+            "observed_configuration_runs":
+                len(configuration_runs),
+
+            "verified_configuration_runs":
+                len(verified_configuration_runs),
+
+            "total_mlflow_runs": len(runs),
+
+            "finished_mlflow_runs": len(finished_runs),
+
+            "missing_trials": missing_trials,
+
+            "unexpected_trials": unexpected_trials,
+
+            "duplicate_trials": duplicate_trials,
+
+            "errors": errors,
+
+            "status": (
+                "VERIFIED"
+
+                if (
+                    not errors
+                    and len(verified_configuration_runs)
+                    == len(expected)
+                )
+
+                else "FAILED"
+            )
+        }
+
+        diagnostic_output = Path(
+            "artifacts/validation-evidence"
+        )
+
+        diagnostic_output.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        (
+            diagnostic_output
+            / "mlflow_configuration_reconciliation.json"
+        ).write_text(
+            json.dumps(
+                reconciliation,
+                indent=2,
+                allow_nan=False
+            ),
+            encoding="utf-8"
+        )
+
+        print(
+            json.dumps(
+                reconciliation,
+                indent=2,
+                allow_nan=False
+            )
+        )
+
+        if reconciliation["status"] != "VERIFIED":
 
             raise RuntimeError(
-                "Insufficient parameterized MLflow experiment runs."
+                "Exact MLflow configuration reconciliation failed."
             )
 
         evidence = {
@@ -969,7 +1270,8 @@ jobs:
             "parameterized_finished_runs": len(
                 parameterized_runs
             ),
-            "exact_trial_reconciliation": "PENDING_CELL_79"
+            "verified_configuration_runs": len(verified_configuration_runs),
+            "exact_trial_reconciliation": "VERIFIED_IN_WORKFLOW_PENDING_INDEPENDENT_CELL_79"
         }
 
         output = Path(
@@ -1001,6 +1303,7 @@ jobs:
         if-no-files-found: error
         include-hidden-files: false
     - name: Upload experiment results
+      if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v4
       with:
         name: experiment-results
