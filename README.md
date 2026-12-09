@@ -13,8 +13,8 @@
 > preparation, model experimentation, explainable AI,
 > automated testing and reproducible workflow engineering.
 
-**Author:** Animesh Kumar Dubey  
-**Institution:** Great Learning  
+**Author:** Animesh Kumar Dubey
+**Institution:** Great Learning
 **Milestone:** AIML Capstone — Interim Submission
 
 ---

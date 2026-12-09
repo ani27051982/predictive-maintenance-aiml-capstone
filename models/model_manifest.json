@@ -1,54 +1,54 @@
 {
-  "manifest_version": "1.0.0",
-  "checksum_algorithm": "sha256",
-  "path_base": "project_root",
-  "artifacts": [
-    {
-      "artifact_key": "best_model",
-      "relative_path": "models/best_model.joblib",
-      "sha256": "20a3a2727ef8c4d433dc4ea9412f90265a665f9f076556f570ce9d662101715b",
-      "size_bytes": 7026645
-    },
-    {
-      "artifact_key": "model_metadata",
-      "relative_path": "models/model_metadata.json",
-      "sha256": "cfd2ba3d9450f0c9680feb9175b7a9e97f6247e8673888903eb4434aac1b30a2",
-      "size_bytes": 13048
-    },
-    {
-      "artifact_key": "model_signature",
-      "relative_path": "models/model_signature.json",
-      "sha256": "d72f9c6bbba65b11ec12b84346d1039756720aa3f22d82f6de4f7360d5517c44",
-      "size_bytes": 2757
-    },
-    {
-      "artifact_key": "modeling_helpers_script",
-      "relative_path": "src/modeling_helpers.py",
-      "sha256": "6341fa6255429cce4f031f9462033d6a4ac0256faf5d3d51d30f6d969cc5c6da",
-      "size_bytes": 21356
-    },
-    {
-      "artifact_key": "model_training_script",
-      "relative_path": "src/model_training.py",
-      "sha256": "85dca9e68efebe94e4bf98146352171544b59d9a8ed0d27df6e394b3c4a323ca",
-      "size_bytes": 12754
-    },
-    {
-      "artifact_key": "model_evaluation_script",
-      "relative_path": "src/model_evaluation.py",
-      "sha256": "bde18ccd9343c92ee4fb791c9742f74f334de488cf3925fdfd33b6130cc77c50",
-      "size_bytes": 5789
-    },
-    {
-      "artifact_key": "portable_experiment_plan",
-      "relative_path": "config/modeling_experiment_plan.json",
-      "sha256": "32b51d6e3b49d79d08e1222f922bd796f16d437dd5b89610078fb0b54ada5cb7",
-      "size_bytes": 88325
-    }
-  ],
-  "model_id": "random_forest",
-  "model_sha256": "20a3a2727ef8c4d433dc4ea9412f90265a665f9f076556f570ce9d662101715b",
-  "configuration_id": "00fd29e4fbd0ee34abf9c8b5359e5d96e1d3494a494d996342b203db4f1a4156",
-  "generated_at_utc": "2026-12-07T08:56:15.312899+00:00",
-  "portable_scripts_independently_tested": true
+    "manifest_version": "1.0.0",
+    "checksum_algorithm": "sha256",
+    "path_base": "project_root",
+    "artifacts": [
+        {
+            "artifact_key": "best_model",
+            "relative_path": "models/best_model.joblib",
+            "sha256": "20a3a2727ef8c4d433dc4ea9412f90265a665f9f076556f570ce9d662101715b",
+            "size_bytes": 7026645
+        },
+        {
+            "artifact_key": "model_metadata",
+            "relative_path": "models/model_metadata.json",
+            "sha256": "5934738885693ed889505db3ad503e20f004fe2fe574a50b41df8d00b50b0321",
+            "size_bytes": 13049
+        },
+        {
+            "artifact_key": "model_signature",
+            "relative_path": "models/model_signature.json",
+            "sha256": "d72f9c6bbba65b11ec12b84346d1039756720aa3f22d82f6de4f7360d5517c44",
+            "size_bytes": 2757
+        },
+        {
+            "artifact_key": "modeling_helpers_script",
+            "relative_path": "src/modeling_helpers.py",
+            "sha256": "6341fa6255429cce4f031f9462033d6a4ac0256faf5d3d51d30f6d969cc5c6da",
+            "size_bytes": 21356
+        },
+        {
+            "artifact_key": "model_training_script",
+            "relative_path": "src/model_training.py",
+            "sha256": "85dca9e68efebe94e4bf98146352171544b59d9a8ed0d27df6e394b3c4a323ca",
+            "size_bytes": 12754
+        },
+        {
+            "artifact_key": "model_evaluation_script",
+            "relative_path": "src/model_evaluation.py",
+            "sha256": "bde18ccd9343c92ee4fb791c9742f74f334de488cf3925fdfd33b6130cc77c50",
+            "size_bytes": 5789
+        },
+        {
+            "artifact_key": "portable_experiment_plan",
+            "relative_path": "config/modeling_experiment_plan.json",
+            "sha256": "5076532c00744fe8824a3671b0f838399891e84dbc3110740385cf0294e1d246",
+            "size_bytes": 88325
+        }
+    ],
+    "model_id": "random_forest",
+    "model_sha256": "20a3a2727ef8c4d433dc4ea9412f90265a665f9f076556f570ce9d662101715b",
+    "configuration_id": "1f6604f76e5e4fac6fd92c726189484333d47ccc61f208e87ff322a32236cb39",
+    "generated_at_utc": "2026-12-08T19:13:00.117077+00:00",
+    "portable_scripts_independently_tested": true
 }

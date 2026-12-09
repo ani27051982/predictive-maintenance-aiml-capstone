@@ -7,7 +7,7 @@
     "model_id": "random_forest",
     "model_name": "Random Forest",
     "configuration_source": "TUNED",
-    "configuration_id": "00fd29e4fbd0ee34abf9c8b5359e5d96e1d3494a494d996342b203db4f1a4156",
+    "configuration_id": "1f6604f76e5e4fac6fd92c726189484333d47ccc61f208e87ff322a32236cb39",
     "parameter_overrides": {
         "model__class_weight": "balanced_subsample",
         "model__criterion": "gini",
@@ -69,9 +69,9 @@
     "holdout_rows": 3907,
     "training_dataset_sha256": "e4ae8c56e69aef5a6a92c78e5dc5bd3f59fca9fb07c53cbcea45a8ab9beae570",
     "holdout_dataset_sha256": "bf986b07604c95b471140e57837ed3e0546db1f570ea80f882a450830e540f1f",
-    "modeling_configuration_sha256": "af195149720093ab4319f7d3df0d53d865ed368bf770b61f9d94b4c130919f1e",
-    "selected_configuration_sha256": "288f2a4f2bac007dc3d44ab5027297178769043489d3df6961bc1f6b608ffaa0",
-    "model_freeze_sha256": "a6b46726690de483ecb0fa272f68dc652c9dcaa7cc6fe3d22077cabcda8c83b4",
+    "modeling_configuration_sha256": "1d31ad4a39f62a702186a4b885fd3d727d710832e026c32cd7d6fab582ad7c65",
+    "selected_configuration_sha256": "130bc8e38e3a8e4a40b944429a759936afa53192381bf263ea78f6a314041e30",
+    "model_freeze_sha256": "d314dfe569497a08afe44692c0ec2a6e429c808bab44182f2e6fb20a494512fb",
     "model_artifact": {
         "filename": "best_model.joblib",
         "format": "joblib",
@@ -251,14 +251,14 @@
             "additivity_verified": true,
             "status": "COMPLETED",
             "maximum_additivity_error": 1.1102230246251565e-15,
-            "execution_seconds": 33.16225639299955
+            "execution_seconds": 29.916733400998055
         }
     },
     "experiment_lineage": {
         "experiment_id": "1",
-        "source_experiment_run_id": "9a2da23bd3a84ab6982e56b825b1e07a",
-        "final_training_run_id": "38b4f4fcf0af415da49c639b895767fd",
-        "holdout_evaluation_run_id": "1534cfe5882f4378a94e135f97a60209"
+        "source_experiment_run_id": "dc159d5c237f4fa1b348d769f26ce42d",
+        "final_training_run_id": "d454bb8ba3f14d5a8083c8747b9f1b79",
+        "holdout_evaluation_run_id": "a85a2ab9a32341eca11ba470c48cec89"
     },
     "serialization_verification": {
         "probe_rows": 100,
@@ -292,5 +292,5 @@
     "operational_approval": "NOT ESTABLISHED",
     "intended_use": "Recorded engine-condition classification for maintenance decision support.",
     "prohibited_interpretation": "Not a validated future failure probability, remaining useful life estimate or autonomous equipment safety authorization.",
-    "generated_at_utc": "2026-12-07T08:37:13.766378+00:00"
+    "generated_at_utc": "2026-12-08T19:09:42.122622+00:00"
 }
