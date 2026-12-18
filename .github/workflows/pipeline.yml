@@ -16,7 +16,10 @@ name: Predictive Maintenance - Interim ML Pipeline
     - tests/**
     - models/**
     - requirements.txt
+    - requirements-test.txt
+    - .coveragerc
     - .github/workflows/pipeline.yml
+    - .github/scripts/**
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -33,6 +36,52 @@ env:
   PIP_DISABLE_PIP_VERSION_CHECK: '1'
   MPLBACKEND: Agg
 jobs:
+  test-coverage:
+    name: Test Suite and Coverage Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      MLFLOW_DISABLE_TELEMETRY: 'true'
+      OMP_NUM_THREADS: '1'
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+    - name: Configure Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        cache: pip
+        cache-dependency-path: |-
+          requirements.txt
+          requirements-test.txt
+    - name: Install pinned dependencies
+      shell: bash
+      run: |-
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements.txt -r requirements-test.txt
+        python -m pip check
+    - name: Run full test suite with coverage
+      shell: bash
+      run: |-
+        python -m pytest tests -q \
+          --cov --cov-report=term-missing \
+          --cov-report=xml:coverage.xml
+    - name: Enforce coverage gate
+      shell: bash
+      run: |-
+        python .github/scripts/coverage_badge.py \
+          --report coverage.xml \
+          --name coverage \
+          --fail-under 90
+    - name: Publish coverage badge
+      shell: bash
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      run: bash .github/scripts/publish_coverage_badges.sh
   data-registration:
     name: Data Registration and Validation
     runs-on: ubuntu-latest

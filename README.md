@@ -1,6 +1,7 @@
 # Predictive Maintenance — AI/ML Capstone Project
 
 [![GitHub Actions](https://github.com/ani27051982/predictive-maintenance-aiml-capstone/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/ani27051982/predictive-maintenance-aiml-capstone/actions/workflows/pipeline.yml)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ani27051982/predictive-maintenance-aiml-capstone/badges/coverage.json)](https://github.com/ani27051982/predictive-maintenance-aiml-capstone/actions/workflows/pipeline.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![MLflow](https://img.shields.io/badge/MLflow-Experiment%20Tracking-0194E2?logo=mlflow&logoColor=white)

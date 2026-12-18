@@ -1,0 +1,5 @@
+[run]
+source = src
+# The registration CLI tests launch `python -m src.data_registration`
+# in a child process; measure that execution too.
+patch = subprocess
