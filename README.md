@@ -8,6 +8,8 @@
 
 **Great Learning AIML Capstone, Project 3 · Final submission · Animesh Kumar Dubey**
 
+**Try the app:** [engine-fault-check.streamlit.app](https://engine-fault-check.streamlit.app/). It sleeps when nobody has used it for a while; the button on the page wakes it up.
+
 Six readings from an engine go in. Out comes the probability that the engine is faulty, so a workshop knows which engines to inspect first. Every push to `main` validates the data, prepares it, trains and tests the models, and commits the best one back to this repository, where the app picks it up.
 
 > The interim submission is kept on the [`interim`](https://github.com/ani27051982/predictive-maintenance-aiml-capstone/tree/interim) branch.
@@ -62,6 +64,7 @@ models/                          best model and its record, committed by the wor
 reports/                         scores and charts, committed by the workflow
 requirements.txt                 libraries for the app
 requirements-pipeline.txt        libraries for the app and the pipeline
+notebooks/                       executed notebook with the full analysis
 ```
 
 ## Run it yourself
