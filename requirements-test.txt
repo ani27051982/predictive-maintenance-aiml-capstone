@@ -1,4 +1,0 @@
-# Test-only tooling, installed on top of requirements.txt.
-# coverage >= 7.10 is needed for `patch = subprocess` in .coveragerc.
-coverage==7.18.0
-pytest-cov==7.1.0
