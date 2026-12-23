@@ -1,0 +1,72 @@
+{
+  "model": "Random Forest",
+  "settings": {
+    "class_weight": "balanced_subsample",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 10,
+    "min_samples_split": 10,
+    "n_estimators": 300
+  },
+  "chosen_by": "highest cross-validated macro F1",
+  "metrics": {
+    "cv_macro_f1": 0.6342,
+    "cv_accuracy": 0.6499,
+    "cv_faulty_recall": 0.6793,
+    "cv_roc_auc": 0.6935,
+    "cv_macro_f1_std": 0.0108,
+    "train_macro_f1": 0.8111,
+    "test_macro_f1": 0.6324,
+    "test_accuracy": 0.6499,
+    "test_faulty_recall": 0.6882,
+    "test_faulty_precision": 0.7386,
+    "test_roc_auc": 0.6932
+  },
+  "features": [
+    "Engine_RPM",
+    "Lub_Oil_Pressure",
+    "Fuel_Pressure",
+    "Coolant_Pressure",
+    "Lub_Oil_Temperature",
+    "Coolant_Temperature"
+  ],
+  "typical_reading": {
+    "Engine_RPM": 748.0,
+    "Lub_Oil_Pressure": 3.1646,
+    "Fuel_Pressure": 6.1942,
+    "Coolant_Pressure": 2.1732,
+    "Lub_Oil_Temperature": 76.8167,
+    "Coolant_Temperature": 78.341
+  },
+  "training_range": {
+    "Engine_RPM": [
+      61.0,
+      2239.0
+    ],
+    "Lub_Oil_Pressure": [
+      0.003384113,
+      7.265565536
+    ],
+    "Fuel_Pressure": [
+      0.003187131,
+      21.13832551
+    ],
+    "Coolant_Pressure": [
+      0.002482733,
+      7.478504946
+    ],
+    "Lub_Oil_Temperature": [
+      71.32197369,
+      89.58079551
+    ],
+    "Coolant_Temperature": [
+      62.44595534,
+      195.5279116
+    ]
+  },
+  "train_rows": 15628,
+  "test_rows": 3907,
+  "trials": 74,
+  "mlflow_runs": 81,
+  "model_sha256": "dfa32bf8baafb4c438b968d9e6d7383880e51e3cf340c70965642497875e6378"
+}

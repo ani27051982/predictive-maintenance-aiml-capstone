@@ -1,0 +1,275 @@
+{
+  "model": "Random Forest",
+  "test_rows": 3907,
+  "confusion": {
+    "healthy_cleared": 844,
+    "false_alarms": 600,
+    "missed_faults": 768,
+    "faults_caught": 1695
+  },
+  "report": {
+    "Normal": {
+      "precision": 0.5235732009925558,
+      "recall": 0.5844875346260388,
+      "f1-score": 0.5523560209424084,
+      "support": 1444.0
+    },
+    "Faulty": {
+      "precision": 0.738562091503268,
+      "recall": 0.6881851400730816,
+      "f1-score": 0.712484237074401,
+      "support": 2463.0
+    },
+    "accuracy": 0.6498592270284106,
+    "macro avg": {
+      "precision": 0.6310676462479119,
+      "recall": 0.6363363373495602,
+      "f1-score": 0.6324201290084047,
+      "support": 3907.0
+    },
+    "weighted avg": {
+      "precision": 0.6591036942937804,
+      "recall": 0.6498592270284106,
+      "f1-score": 0.6533019631827713,
+      "support": 3907.0
+    }
+  },
+  "roc_auc": 0.6932341029508189,
+  "brier": {
+    "Random Forest": 0.21467654223214783,
+    "XGBoost": 0.2180396318435669
+  },
+  "alert_levels": [
+    {
+      "faulty_share": 0.6305,
+      "missed_fault_cost": 1,
+      "alert_level": 0.4,
+      "faults_caught": 0.8445,
+      "healthy_flagged": 0.6558,
+      "cost_model": 340.3681,
+      "cost_inspect_all": 369.5,
+      "cost_inspect_none": 630.5
+    },
+    {
+      "faulty_share": 0.6305,
+      "missed_fault_cost": 2,
+      "alert_level": 0.21,
+      "faults_caught": 0.9923,
+      "healthy_flagged": 0.9709,
+      "cost_model": 368.4803,
+      "cost_inspect_all": 369.5,
+      "cost_inspect_none": 1261.0
+    },
+    {
+      "faulty_share": 0.6305,
+      "missed_fault_cost": 5,
+      "alert_level": 0.05,
+      "faults_caught": 1.0,
+      "healthy_flagged": 1.0,
+      "cost_model": 369.5,
+      "cost_inspect_all": 369.5,
+      "cost_inspect_none": 3152.5
+    },
+    {
+      "faulty_share": 0.6305,
+      "missed_fault_cost": 10,
+      "alert_level": 0.05,
+      "faults_caught": 1.0,
+      "healthy_flagged": 1.0,
+      "cost_model": 369.5,
+      "cost_inspect_all": 369.5,
+      "cost_inspect_none": 6305.0
+    },
+    {
+      "faulty_share": 0.3,
+      "missed_fault_cost": 1,
+      "alert_level": 0.77,
+      "faults_caught": 0.1985,
+      "healthy_flagged": 0.0526,
+      "cost_model": 277.2806,
+      "cost_inspect_all": 700.0,
+      "cost_inspect_none": 300.0
+    },
+    {
+      "faulty_share": 0.3,
+      "missed_fault_cost": 2,
+      "alert_level": 0.56,
+      "faults_caught": 0.5875,
+      "healthy_flagged": 0.2853,
+      "cost_model": 447.226,
+      "cost_inspect_all": 700.0,
+      "cost_inspect_none": 600.0
+    },
+    {
+      "faulty_share": 0.3,
+      "missed_fault_cost": 5,
+      "alert_level": 0.31,
+      "faults_caught": 0.9436,
+      "healthy_flagged": 0.8449,
+      "cost_model": 676.0656,
+      "cost_inspect_all": 700.0,
+      "cost_inspect_none": 1500.0
+    },
+    {
+      "faulty_share": 0.3,
+      "missed_fault_cost": 10,
+      "alert_level": 0.2,
+      "faults_caught": 0.9939,
+      "healthy_flagged": 0.9751,
+      "cost_model": 700.8189,
+      "cost_inspect_all": 700.0,
+      "cost_inspect_none": 3000.0
+    },
+    {
+      "faulty_share": 0.1,
+      "missed_fault_cost": 1,
+      "alert_level": 0.92,
+      "faults_caught": 0.0207,
+      "healthy_flagged": 0.0014,
+      "cost_model": 99.1759,
+      "cost_inspect_all": 900.0,
+      "cost_inspect_none": 100.0
+    },
+    {
+      "faulty_share": 0.1,
+      "missed_fault_cost": 2,
+      "alert_level": 0.84,
+      "faults_caught": 0.0978,
+      "healthy_flagged": 0.0152,
+      "cost_model": 194.1423,
+      "cost_inspect_all": 900.0,
+      "cost_inspect_none": 200.0
+    },
+    {
+      "faulty_share": 0.1,
+      "missed_fault_cost": 5,
+      "alert_level": 0.71,
+      "faults_caught": 0.3183,
+      "healthy_flagged": 0.1053,
+      "cost_model": 435.5813,
+      "cost_inspect_all": 900.0,
+      "cost_inspect_none": 500.0
+    },
+    {
+      "faulty_share": 0.1,
+      "missed_fault_cost": 10,
+      "alert_level": 0.52,
+      "faults_caught": 0.6565,
+      "healthy_flagged": 0.3726,
+      "cost_model": 678.8021,
+      "cost_inspect_all": 900.0,
+      "cost_inspect_none": 1000.0
+    }
+  ],
+  "ranking": [
+    {
+      "inspected": 0.1,
+      "engines": 391,
+      "really_faulty": 0.9028,
+      "faults_found": 0.1433
+    },
+    {
+      "inspected": 0.2,
+      "engines": 781,
+      "really_faulty": 0.8451,
+      "faults_found": 0.268
+    },
+    {
+      "inspected": 0.3,
+      "engines": 1172,
+      "really_faulty": 0.8208,
+      "faults_found": 0.3906
+    },
+    {
+      "inspected": 0.4,
+      "engines": 1563,
+      "really_faulty": 0.7978,
+      "faults_found": 0.5063
+    },
+    {
+      "inspected": 0.5,
+      "engines": 1954,
+      "really_faulty": 0.7723,
+      "faults_found": 0.6127
+    },
+    {
+      "inspected": 1.0,
+      "engines": 3907,
+      "really_faulty": 0.6304,
+      "faults_found": 1.0
+    }
+  ],
+  "risk_bands": [
+    {
+      "band": "Lower",
+      "from": 0.0,
+      "to": 0.5,
+      "engines": 1612,
+      "really_faulty": 0.4764
+    },
+    {
+      "band": "Medium",
+      "from": 0.5,
+      "to": 0.7,
+      "engines": 1291,
+      "really_faulty": 0.6631
+    },
+    {
+      "band": "High",
+      "from": 0.7,
+      "to": 1.0,
+      "engines": 1004,
+      "really_faulty": 0.8357
+    }
+  ],
+  "shap_mean_points": {
+    "Engine_RPM": 12.03,
+    "Lub_Oil_Pressure": 3.3,
+    "Fuel_Pressure": 5.56,
+    "Coolant_Pressure": 1.61,
+    "Lub_Oil_Temperature": 4.22,
+    "Coolant_Temperature": 1.42
+  },
+  "errors": [
+    {
+      "group": "Faults caught",
+      "Engine_RPM": 628.73,
+      "Lub_Oil_Pressure": 3.45,
+      "Fuel_Pressure": 7.35,
+      "Coolant_Pressure": 2.27,
+      "Lub_Oil_Temperature": 77.09,
+      "Coolant_Temperature": 77.8,
+      "engines": 1695
+    },
+    {
+      "group": "Faults missed",
+      "Engine_RPM": 958.37,
+      "Lub_Oil_Pressure": 3.12,
+      "Fuel_Pressure": 5.91,
+      "Coolant_Pressure": 2.3,
+      "Lub_Oil_Temperature": 78.06,
+      "Coolant_Temperature": 79.08,
+      "engines": 768
+    },
+    {
+      "group": "Healthy, cleared",
+      "Engine_RPM": 1010.57,
+      "Lub_Oil_Pressure": 3.09,
+      "Fuel_Pressure": 5.69,
+      "Coolant_Pressure": 2.4,
+      "Lub_Oil_Temperature": 78.44,
+      "Coolant_Temperature": 79.12,
+      "engines": 844
+    },
+    {
+      "group": "Healthy, flagged",
+      "Engine_RPM": 701.22,
+      "Lub_Oil_Pressure": 3.32,
+      "Fuel_Pressure": 7.11,
+      "Coolant_Pressure": 2.33,
+      "Lub_Oil_Temperature": 77.38,
+      "Coolant_Temperature": 78.26,
+      "engines": 600
+    }
+  ]
+}
